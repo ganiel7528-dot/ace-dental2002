@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>상갈동 에이스 치과의원</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --surface-soft: #eef4f2;
+      --text: #152220;
+      --muted: #566864;
+      --line: #dbe5e2;
+      --brand: #0f5e59;
+      --brand-deep: #09413d;
+      --brand-soft: #e0f0ed;
+      --accent: #c98a3c;
+      --shadow: 0 10px 28px rgba(15, 45, 42, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1615;
+        --surface: #172220;
+        --surface-soft: #1d2c29;
+        --text: #ecf3f1;
+        --muted: #9eb2ad;
+        --line: #283a36;
+        --brand: #39a39b;
+        --brand-deep: #247871;
+        --brand-soft: #173431;
+        --accent: #e0a85c;
+        --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(86px + env(safe-area-inset-bottom));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 248, 247, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .topbar {
+        background: rgba(15, 22, 21, 0.88);
+      }
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 58px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--brand);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--brand);
+    }
+
+    .top-call {
+      background: var(--brand);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 760px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 24px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 22px;
+    }
+
+    @media (min-width: 820px) {
+      .hero-card {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        padding: 36px 34px;
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: clamp(24px, 4.2vw, 34px);
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .hero-visual {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Quick info strip */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 700px) {
+      .quick-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .quick-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .quick-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      margin-bottom: 4px;
+    }
+
+    .quick-value {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .quick-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Section */
+    section.block {
+      padding: 26px 0 8px;
+    }
+
+    .section-head {
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .section-head p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Treatment Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      gap: 20px;
+    }
+
+    .panel.active {
+      display: grid;
+    }
+
+    @media (min-width: 760px) {
+      .panel.active {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        padding: 26px;
+      }
+    }
+
+    .panel-img {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      aspect-ratio: 4 / 3;
+    }
+
+    .panel-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .panel-body h3 {
+      font-size: 19px;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-body p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .points {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .points li {
+      font-size: 14px;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .points li::before {
+      content: "•";
+      color: var(--brand);
+      font-weight: 900;
+      position: absolute;
+      left: 4px;
+    }
+
+    /* Blog cards */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 700px) {
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .blog-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand);
+    }
+
+    .blog-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .blog-card h3 {
+      font-size: 15.5px;
+      line-height: 1.45;
+    }
+
+    .blog-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Location */
+    .location-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 18px;
+    }
+
+    @media (min-width: 760px) {
+      .location-card {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+      }
+    }
+
+    .map-box {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+
+    .loc-info h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .loc-row {
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .loc-row strong {
+      display: block;
+      font-size: 12px;
+      color: var(--brand);
+      margin-bottom: 2px;
+    }
+
+    .loc-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 12px 0 14px;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 760px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-soft);
+    }
+
+    .gallery-cap {
+      padding: 11px 13px;
+    }
+
+    .gallery-cap strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .gallery-cap span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Hours */
+    .hours-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 760px) {
+      .hours-card {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: center;
+      }
+    }
+
+    .hours-table {
+      display: grid;
+      gap: 8px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      font-size: 14px;
+    }
+
+    .hours-row.highlight {
+      background: var(--brand-soft);
+      color: var(--brand-deep);
+      font-weight: 700;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .hours-row.highlight {
+        color: var(--text);
+      }
+    }
+
+    .hours-row span:first-child {
+      font-weight: 600;
+    }
+
+    .hours-promise {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .hours-promise .since {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hours-promise h3 {
+      font-size: 16.5px;
+      margin-bottom: 6px;
+    }
+
+    .hours-promise p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 32px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Sticky bottom bar for mobile */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .bottom-bar a {
+      flex: 1;
+      max-width: 240px;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .bottom-call {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .bottom-blog {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    @media (min-width: 820px) {
+      .bottom-bar {
+        display: none;
+      }
+      body {
+        padding-bottom: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark">🦷</span>
+        <span>상갈동 에이스 치과</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#treatments">특화 진료</a>
+        <a href="#gallery">병원 둘러보기</a>
+        <a href="#hours">진료시간</a>
+        <a href="#blog">치과 이야기</a>
+        <a href="#location">오시는 길</a>
+      </nav>
+      <a href="tel:031-274-7522" class="top-call">📞 031-274-7522</a>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <span class="badge">2002년 6월 개원 · 용인 기흥구 상갈동 정진프라자 3층</span>
+          <h1>과잉진료 없이 꼼꼼하게,<br>본뜨기 없는 정밀 치과 진료</h1>
+          <p>
+            2002년 6월부터 상갈동 한자리에서 성실하게 진료해 온 에이스 치과의원입니다.
+            <strong>메디트 i900 구강스캐너</strong>, <strong>3D CT</strong>,
+            <strong>액티브 플라즈마·UV 임플란트 처리기</strong>를 갖춰 덜 아프고 오래 가는 치료를 약속드립니다.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:031-274-7522" class="btn btn-primary">📞 전화 상담·예약</a>
+            <a href="https://blog.naver.com/acedental7528" target="_blank" rel="noopener" class="btn btn-outline">📝 공식 블로그 보기</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="images/i900-scan.jpg" alt="메디트 i900 구강스캐너로 진료하는 모습" />
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <div class="quick-item">
+          <div class="quick-label">대표 전화</div>
+          <div class="quick-value"><a href="tel:031-274-7522">031-274-7522</a></div>
+          <div class="quick-sub">진료 시간 및 당일 예약 전화 문의</div>
+        </div>
+        <div class="quick-item">
+          <div class="quick-label">진료시간</div>
+          <div class="quick-value">평일 10:00 ~ 19:00</div>
+          <div class="quick-sub">수 20:00 야간 예약 · 목 13:00 · 토 14:00</div>
+        </div>
+        <div class="quick-item">
+          <div class="quick-label">핵심 장비</div>
+          <div class="quick-value">i900 · 3D CT · 플라즈마 · UV</div>
+          <div class="quick-sub">무절개 임플란트 · 표면 활성화 · 디지털 보철</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="treatments" class="block">
+      <div class="section-head">
+        <h2>특화 진료 안내</h2>
+        <p>환자분이 덜 아프고 오래 편하게 쓰실 수 있는 디지털 치과 진료</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="flapless">무절개 임플란트</button>
+        <button class="tab-btn" data-tab="plasma">플라즈마 표면 처리</button>
+        <button class="tab-btn" data-tab="i900">메디트 i900 스캐너</button>
+        <button class="tab-btn" data-tab="ct">3D CT 정밀 분석</button>
+        <button class="tab-btn" data-tab="aftercare">수술 후 케어</button>
+      </div>
+
+      <div class="panel active" id="panel-flapless">
+        <div class="panel-img">
+          <img src="images/flapless.png" alt="기존 절개 방식과 무절개 임플란트 비교" />
+        </div>
+        <div class="panel-body">
+          <h3>잇몸 절개와 봉합을 줄인 무절개 임플란트</h3>
+          <p>
+            매직코어 등 잇몸을 크게 째지 않고 꼭 필요한 자리만 정밀하게 접근하는 방식으로,
+            수술 시간과 회복 부담을 크게 줄여드립니다.
+          </p>
+          <ul class="points">
+            <li>잇몸 절개·실밥 봉합이 없어 붓기와 출혈 부담 감소</li>
+            <li>외부 세균 노출이 적어 수술 후 감염 우려 완화</li>
+            <li>수술 당일·다음 날 일상 복귀가 한결 수월함</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-plasma">
+        <div class="panel-img">
+          <img src="images/actilink-real.jpg" alt="액티브 플라즈마 링크 시스템" />
+        </div>
+        <div class="panel-body">
+          <h3>액티브 플라즈마(ACTILINK) &amp; UV 임플란트 표면 처리</h3>
+          <p>
+            식립 직전 <strong>ACTILINK Reborn 진공 플라즈마 활성기</strong>(60초 공정)와
+            <strong>UV 임플란트 코팅 장비</strong>로 표면 불순물을 제거하고 친수성을 높여,
+            임플란트가 잇몸뼈와 더 빠르고 단단하게 결합해 오래 가도록 돕습니다.
+          </p>
+          <ul class="points">
+            <li>임플란트 픽스처·어버트먼트 표면 노화 방지 및 혈액 흡수성 향상</li>
+            <li>빠르고 조밀한 골유착 촉진으로 시술 후 안정성·수명 강화</li>
+            <li>3D CAD 기공실과 연계한 정밀 보철 제작</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-i900">
+        <div class="panel-img">
+          <img src="images/i900-3d.jpg" alt="메디트 i900 3D 구강 스캔 및 교합 분석 화면" />
+        </div>
+        <div class="panel-body">
+          <h3>고무 본뜨기 없는 최신 메디트 i900 스캐너</h3>
+          <p>
+            입안에 고무 인상을 가득 물고 기다릴 필요 없이, 초경량 광학 스캐너로
+            치아와 잇몸 형태를 3D 화면으로 바로 구현합니다.
+          </p>
+          <ul class="points">
+            <li>입안 가득 본뜨는 불쾌감·구역질 없이 편안한 채득</li>
+            <li>본뜨기·석고 모형 단계의 변형 오차 없이 다이렉트 제작</li>
+            <li>실시간 3D 화면으로 환자분도 내 치아 상태를 직접 확인</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-ct">
+        <div class="panel-img">
+          <img src="images/ct-planning.png" alt="3D CT 정밀 분석 및 임플란트 식립 계획" />
+        </div>
+        <div class="panel-body">
+          <h3>3D CT 컴퓨터 분석으로 먼저 확인하는 안전</h3>
+          <p>
+            잇몸을 열지 않고도 정밀하게 식립할 수 있는 비결은, 수술 전 3D CT로
+            잇몸뼈의 두께와 신경관 위치를 입체적으로 먼저 살피기 때문입니다.
+          </p>
+          <ul class="points">
+            <li>잇몸뼈 폭·깊이·밀도를 1mm 단위까지 사전에 파악</li>
+            <li>아래턱 신경관·위턱 상악동과의 안전 거리 확보</li>
+            <li>환자별 구강 구조에 맞춘 최적의 임플란트 각도 설계</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-aftercare">
+        <div class="panel-img">
+          <img src="images/aftercare.png" alt="임플란트 치간칫솔 사후관리 안내" />
+        </div>
+        <div class="panel-body">
+          <h3>시술 후까지 꼼꼼하게 챙기는 사후 관리</h3>
+          <p>
+            발치·임플란트 수술 직후부터 보철(크라운) 장착 이후까지, 환자분이 집에서도
+            쉽게 따라 하실 수 있도록 단계별 주의사항과 정기검진을 안내합니다.
+          </p>
+          <ul class="points">
+            <li>치간칫솔 사용법 및 임플란트 주위염 예방법 안내</li>
+            <li>이갈이·과도한 교합력 예방 및 보철 나사 점검</li>
+            <li>수술·발치 후 이상 증상 시 바로 확인 가능한 전화 상담</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="block">
+      <div class="section-head">
+        <h2>병원 둘러보기 · 보유 장비</h2>
+        <p>편안한 대기실과 진료실, 정밀 진단을 위한 실제 보유 장비 모습</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <img src="images/waiting-room.jpg" alt="상갈동 에이스 치과 대기실" />
+          <div class="gallery-cap">
+            <strong>편안한 대기실</strong>
+            <span>따뜻하고 아늑한 분위기의 환자 대기 공간</span>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="images/treatment-room.jpg" alt="상갈동 에이스 치과 진료실" />
+          <div class="gallery-cap">
+            <strong>청결한 진료실</strong>
+            <span>구획이 나뉜 차분하고 쾌적한 진료 공간</span>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="images/ct-room.jpg" alt="3D CT 및 엑스레이 사진실" />
+          <div class="gallery-cap">
+            <strong>3D CT · 엑스레이실</strong>
+            <span>잇몸뼈와 신경관 위치를 입체적으로 정밀 진단</span>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="images/actilink-real.jpg" alt="액티브 플라즈마 링크 시스템" />
+          <div class="gallery-cap">
+            <strong>액티브 플라즈마 링크</strong>
+            <span>60초 진공 플라즈마로 임플란트 표면 골유착 강화</span>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="images/uv-activator.jpg" alt="UV 임플란트 코팅 장비" />
+          <div class="gallery-cap">
+            <strong>UV 임플란트 코팅기</strong>
+            <span>자외선 표면 활성화로 친수성과 결합력 향상</span>
+          </div>
+        </div>
+        <div class="gallery-card">
+          <img src="images/i900-scan.jpg" alt="메디트 i900 구강스캐너" />
+          <div class="gallery-cap">
+            <strong>메디트 i900 구강스캐너</strong>
+            <span>고무 본뜨기 없이 편안한 3D 디지털 스캔</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours" class="block">
+      <div class="section-head">
+        <h2>진료시간 · 병원 소개</h2>
+        <p>2002년 6월 개원 이래 한결같이 성실하고 꼼꼼하게 진료합니다</p>
+      </div>
+
+      <div class="hours-card">
+        <div class="hours-table">
+          <div class="hours-row">
+            <span>월 · 화 · 금요일</span>
+            <span>오전 10:00 ~ 오후 7:00</span>
+          </div>
+          <div class="hours-row highlight">
+            <span>수요일 (야간 예약진료)</span>
+            <span>오전 10:00 ~ 오후 8:00</span>
+          </div>
+          <div class="hours-row">
+            <span>목요일 (오전 진료)</span>
+            <span>오전 10:00 ~ 오후 1:00</span>
+          </div>
+          <div class="hours-row">
+            <span>토요일</span>
+            <span>오전 10:00 ~ 오후 2:00</span>
+          </div>
+          <div class="hours-row">
+            <span>점심시간</span>
+            <span>오후 12:30 ~ 오후 2:00</span>
+          </div>
+          <div class="hours-row">
+            <span>일요일 · 공휴일</span>
+            <span>휴진</span>
+          </div>
+        </div>
+
+        <div class="hours-promise">
+          <span class="since">SINCE 2002.06</span>
+          <h3>과잉진료 없이, 정직하게</h3>
+          <p>
+            2002년 6월 한일월드컵 한국·미국전 날 문을 연 뒤 오랜 시간 지역 환자분들과
+            함께해 왔습니다. 꼭 필요한 치료만 성실하고 꼼꼼하게 최선을 다해 해드립니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog" class="block">
+      <div class="section-head">
+        <h2>에이스 치과 진료 이야기</h2>
+        <p>상갈동 에이스 치과 공식 블로그에 올라온 환자 안내 글 모음</p>
+      </div>
+
+      <div class="blog-grid">
+        <a class="blog-card" href="https://blog.naver.com/acedental7528/224510003137" target="_blank" rel="noopener">
+          <div>
+            <span class="blog-tag">보철 주의사항</span>
+            <h3>임플란트 보철(크라운) 장착 후, 오래 튼튼하게 쓰기 위한 주의사항</h3>
+          </div>
+          <div class="blog-meta"><span>2026.12.09</span><span>블로그에서 읽기 →</span></div>
+        </a>
+
+        <a class="blog-card" href="https://blog.naver.com/acedental7528/224509606218" target="_blank" rel="noopener">
+          <div>
+            <span class="blog-tag">무절개 임플란트</span>
+            <h3>잇몸 절개 없는 '무절개 임플란트', 왜 회복이 빠르고 감염 걱정이 적을까요?</h3>
+          </div>
+          <div class="blog-meta"><span>2026.12.09</span><span>블로그에서 읽기 →</span></div>
+        </a>
+
+        <a class="blog-card" href="https://blog.naver.com/acedental7528/224509572837" target="_blank" rel="noopener">
+          <div>
+            <span class="blog-tag">발치·수술 안내</span>
+            <h3>발치·치과수술 전후, 미리 알아두면 마음 편한 주의사항 정리</h3>
+          </div>
+          <div class="blog-meta"><span>2026.12.09</span><span>블로그에서 읽기 →</span></div>
+        </a>
+
+        <a class="blog-card" href="https://blog.naver.com/acedental7528/224509122021" target="_blank" rel="noopener">
+          <div>
+            <span class="blog-tag">최신 장비 소개</span>
+            <h3>최신형 메디트 i900 구강스캐너 도입 — 본뜨기 없는 정밀 진료</h3>
+          </div>
+          <div class="blog-meta"><span>2026.12.08</span><span>블로그에서 읽기 →</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="location" class="block">
+      <div class="section-head">
+        <h2>오시는 길 · 문의</h2>
+        <p>경기도 용인시 기흥구 상갈동 정진프라자 3층</p>
+      </div>
+
+      <div class="location-card">
+        <div class="map-box">
+          <iframe src="https://maps.google.com/maps?q=37.2661571,127.1065488&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:260px;border:0;display:block"></iframe>
+        </div>
+        <div class="loc-info">
+          <h3>상갈동 에이스 치과의원</h3>
+          <div class="loc-row">
+            <strong>주소</strong>
+            경기도 용인시 기흥구 금화로 103, 정진프라자 3층 301호
+          </div>
+          <div class="loc-row">
+            <strong>대중교통</strong>
+            수인분당선 상갈역 4번 출구에서 약 650m
+          </div>
+          <div class="loc-row">
+            <strong>전화번호</strong>
+            <a href="tel:031-274-7522">031-274-7522</a>
+          </div>
+          <div class="loc-note">
+            점심시간은 오후 12:30 ~ 2:00입니다. 예약 및 당일 진료 문의는 내원 전 전화 주시면 빠르게 안내해 드립니다.
+          </div>
+          <div class="hero-actions">
+            <a href="https://maps.google.com/?cid=10714844869690812105&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" class="btn btn-outline">🗺️ 구글 지도에서 열기</a>
+            <a href="tel:031-274-7522" class="btn btn-primary">📞 전화 걸기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      상갈동 에이스 치과의원 · 경기도 용인시 기흥구 금화로 103, 정진프라자 3층 301호 · 031-274-7522
+    </footer>
+  </main>
+
+  <div class="bottom-bar">
+    <a href="tel:031-274-7522" class="bottom-call">📞 전화 문의</a>
+    <a href="https://blog.naver.com/acedental7528" target="_blank" rel="noopener" class="bottom-blog">📝 네이버 블로그</a>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const target = document.getElementById("panel-" + btn.dataset.tab);
+        if (target) target.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
