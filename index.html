@@ -376,8 +376,13 @@
       margin-bottom: 14px;
     }
 
+    .panel-stack {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
     .panel-figure {
-      margin-top: 14px;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--line);
@@ -834,8 +839,14 @@
       </div>
 
       <div class="panel" id="panel-temp-tooth">
-        <div class="panel-img">
-          <img src="images/temp-tooth.jpg" alt="앞니 4개 분량 맞춤 임시 치아(플리퍼) 모형" />
+        <div class="panel-stack">
+          <div class="panel-img">
+            <img src="images/temp-tooth.jpg" alt="앞니 4개 분량 맞춤 임시 치아(플리퍼) 모형" />
+          </div>
+          <figure class="panel-figure">
+            <img src="images/temp-tooth-1.jpg" alt="앞니 1개 임시 치아(플리퍼) 모형" />
+            <figcaption>앞니 1개만 발치한 경우에도 어색하지 않게 맞춰 제작합니다.</figcaption>
+          </figure>
         </div>
         <div class="panel-body">
           <h3>앞니 발치 후 임플란트 치유 기간, 맞춤 임시 치아(플리퍼)</h3>
@@ -849,10 +860,6 @@
             <li>탈부착이 가능해 임플란트 수술이나 진료를 받을 때는 빼고 사용</li>
             <li>심미성과 발음을 도와주는 용도로, 단단한 음식을 씹는 장치는 아닙니다</li>
           </ul>
-          <figure class="panel-figure">
-            <img src="images/temp-tooth-1.jpg" alt="앞니 1개 임시 치아(플리퍼) 모형" />
-            <figcaption>앞니 1개만 발치한 경우에도 어색하지 않게 맞춰 제작합니다.</figcaption>
-          </figure>
           <div class="caution">
             <strong class="caution-title">💡 임시 치아(플리퍼) 사용 시 꼭 기억해 주세요</strong>
             <ul>
