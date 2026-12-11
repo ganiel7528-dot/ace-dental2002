@@ -376,6 +376,66 @@
       margin-bottom: 14px;
     }
 
+    .panel-figure {
+      margin-top: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+
+    .panel-figure img {
+      width: 100%;
+      display: block;
+    }
+
+    .panel-figure figcaption {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px 11px;
+    }
+
+    .caution {
+      margin-top: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .caution .caution-title {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .caution ul {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+
+    .caution li {
+      font-size: 13.5px;
+      color: var(--muted);
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .caution li::before {
+      content: "–";
+      color: var(--accent);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+
+    .caution li strong {
+      color: var(--text);
+    }
+
     .points {
       list-style: none;
       display: grid;
@@ -746,6 +806,7 @@
 
       <div class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="flapless">무절개 임플란트</button>
+        <button class="tab-btn" data-tab="temp-tooth">앞니 임시치아 (플리퍼)</button>
         <button class="tab-btn" data-tab="ortho">치아 교정 · 복합 진료</button>
         <button class="tab-btn" data-tab="tmj">턱관절 치료</button>
         <button class="tab-btn" data-tab="plasma">플라즈마 표면 처리</button>
@@ -769,6 +830,37 @@
             <li>외부 세균 노출이 적어 수술 후 감염 우려 완화</li>
             <li>수술 당일·다음 날 일상 복귀가 한결 수월함</li>
           </ul>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-temp-tooth">
+        <div class="panel-img">
+          <img src="images/temp-tooth.jpg" alt="앞니 4개 분량 맞춤 임시 치아(플리퍼) 모형" />
+        </div>
+        <div class="panel-body">
+          <h3>앞니 발치 후 임플란트 치유 기간, 맞춤 임시 치아(플리퍼)</h3>
+          <p>
+            앞니는 웃거나 말할 때 바로 보이는 자리라, 임플란트가 뼈에 붙는 몇 달 동안
+            비어 있으면 사회생활이 참 불편합니다. 에이스 치과는 발치 후 치유 기간 동안
+            환자분 치아와 잇몸 모양·색에 맞춘 <strong>맞춤 임시 치아(플리퍼)</strong>를 제작해 드립니다.
+          </p>
+          <ul class="points">
+            <li>앞니 1개부터 여러 개까지, 본을 떠서 치아 색·잇몸 색에 맞춰 정밀 제작</li>
+            <li>탈부착이 가능해 임플란트 수술이나 진료를 받을 때는 빼고 사용</li>
+            <li>심미성과 발음을 도와주는 용도로, 단단한 음식을 씹는 장치는 아닙니다</li>
+          </ul>
+          <figure class="panel-figure">
+            <img src="images/temp-tooth-1.jpg" alt="앞니 1개 임시 치아(플리퍼) 모형" />
+            <figcaption>앞니 1개만 발치한 경우에도 어색하지 않게 맞춰 제작합니다.</figcaption>
+          </figure>
+          <div class="caution">
+            <strong class="caution-title">💡 임시 치아(플리퍼) 사용 시 꼭 기억해 주세요</strong>
+            <ul>
+              <li><strong>될 수 있으면 꼭 필요할 때만</strong> — 임시 치아를 고정하려고 양옆 치아에 고리(와이어)를 걸게 되어, 오래 끼고 계시면 주변 치아에 무리가 갈 수 있습니다. 외출이나 대면 약속 등 필요한 순간에만 착용하시고, 집에서는 빼 두시는 것이 좋습니다.</li>
+              <li><strong>식사할 때는 빼 주세요</strong> — 수술 부위를 누르거나 무리한 힘이 가지 않도록 식사 시에는 빼 두시는 것이 안전합니다.</li>
+              <li><strong>보관 방법</strong> — 빼 두실 때나 주무실 때는 깨끗이 헹궈 물에 담가 보관하시면 잇몸과 임플란트 회복에 좋습니다.</li>
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -984,6 +1076,14 @@
       </div>
 
       <div class="blog-grid">
+        <a class="blog-card" href="https://blog.naver.com/acedental7528/224512265989" target="_blank" rel="noopener">
+          <div>
+            <span class="blog-tag">앞니 임시 치아</span>
+            <h3>앞니 발치 후 임플란트 기다리는 동안, 치아 없이 지내야 할까요?</h3>
+          </div>
+          <div class="blog-meta"><span>2026.12.11</span><span>블로그에서 읽기 →</span></div>
+        </a>
+
         <a class="blog-card" href="https://blog.naver.com/acedental7528/224510003137" target="_blank" rel="noopener">
           <div>
             <span class="blog-tag">보철 주의사항</span>
