@@ -422,6 +422,33 @@
       background: var(--brand);
     }
 
+    /* Wide feature panel: single column, infographics in reading order */
+    .panel.active.panel-wide {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .panel-wide .panel-body > p,
+    .panel-wide .panel-body > .points {
+      max-width: 760px;
+    }
+
+    .feature-figs {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .feature-figs.two {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .feature-wide {
+      margin-top: 12px;
+    }
+
     .caution {
       margin-top: 16px;
       background: var(--surface-soft);
@@ -834,6 +861,7 @@
       <div class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="flapless">무절개 임플란트</button>
         <button class="tab-btn" data-tab="temp-tooth">앞니 임시치아 (플리퍼)</button>
+        <button class="tab-btn" data-tab="regenomer">발치 후 치유 (리제노머)</button>
         <button class="tab-btn" data-tab="ortho">치아 교정 · 복합 진료</button>
         <button class="tab-btn" data-tab="tmj">턱관절 치료</button>
         <button class="tab-btn" data-tab="plasma">플라즈마 표면 처리</button>
@@ -894,6 +922,41 @@
             </ul>
           </div>
         </div>
+      </div>
+
+      <div class="panel panel-wide" id="panel-regenomer">
+        <div class="panel-body">
+          <h3>발치 후 치유, 리제노머(콜라겐 매트릭스)</h3>
+          <p>
+            리제노머는 발치 후 필요한 경우 발치 부위에 적용하는 <strong>치주조직 재생용 소재</strong>입니다.
+            콜라겐 성분의 매트릭스가 발치한 자리에 머물며, 그 자리가 잘 지혈되고
+            잇몸과 치조골(뼈)이 건강하게 회복되도록 돕습니다.
+          </p>
+          <ul class="points">
+            <li><strong>지혈 도움</strong> — 발치 직후 출혈을 조절하고, 혈병이 안정적으로 자리 잡을 수 있는 환경을 만들어 줍니다.</li>
+            <li><strong>발치한 자리의 빠른 치유와 조직 회복</strong> — 잇몸 연조직이 아물고 새로운 조직이 자라나는 과정을 돕습니다.</li>
+            <li><strong>치조골(뼈) 형성과 다음 치료의 기반</strong> — 골재생에 유리한 환경을 조성해 발치 부위의 뼈 형성에 큰 도움을 주고, 이후 임플란트·보철 치료의 탄탄한 기반을 마련합니다.</li>
+          </ul>
+          <div class="caution">
+            <strong class="caution-title">💡 모든 발치에 똑같이 적용하지는 않습니다</strong>
+            <ul>
+              <li><strong>먼저 살핍니다</strong> — 사랑니인지, 잇몸뼈 상태는 어떤지, 앞으로 임플란트·보철 등 어떤 치료를 계획하고 있는지를 확인합니다.</li>
+              <li><strong>꼭 필요한 경우에만</strong> — 왜 필요한지, 발치 후 어떻게 관리하면 좋은지 환자분께 맞춤으로 설명드린 뒤 적용합니다.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="feature-figs two">
+          <figure class="panel-figure">
+            <img src="images/regenomer-1.webp" alt="리제노머가 도움을 줄 수 있는 부분 — 지혈 도움, 조직 회복 도움, 발치와 보존을 고려한 재생 치료" loading="lazy" />
+          </figure>
+          <figure class="panel-figure">
+            <img src="images/regenomer-2.webp" alt="발치 후 지혈, 리제노머로 치유를 도울 수 있을까요? — 발치한 자리에 적용하는 콜라겐 매트릭스" loading="lazy" />
+          </figure>
+        </div>
+        <figure class="panel-figure feature-wide">
+          <img src="images/regenomer-3-steps.webp" alt="발치 후 지혈과 골재생에 유리한 환경을 조성해 새로운 조직 성장을 촉진하는 6단계 과정" loading="lazy" />
+          <figcaption>발치 후 지혈과 골재생에 유리한 환경을 조성해 새로운 조직 성장을 촉진합니다 — 발치한 자리에 리제노머를 적용하고 새 조직이 자라나 잇몸이 회복되는 과정</figcaption>
+        </figure>
       </div>
 
       <div class="panel" id="panel-ortho">
