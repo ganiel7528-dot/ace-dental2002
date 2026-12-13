@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# 네이버·다음·구글 검색 로봇 모두 허용
+User-agent: Yeti
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+Sitemap: https://ganiel7528-dot.github.io/ace-dental2002/sitemap.xml
